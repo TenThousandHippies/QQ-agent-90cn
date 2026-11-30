@@ -1,0 +1,35 @@
+{
+  "id": "image-ref-hint",
+  "name": "图片指代助手",
+  "version": "2.4.0",
+  "apiVersion": 1,
+  "category": "utility",
+  "description": "修两个实测故障。①查错 id：群友先发图、再 @ 机器人问「你看得懂这个图吗」时，图片消息和叫它看图的那条是两条不同的消息，机器人查到没有图的那条就不知道该查哪条（表现为「我这边一片白」）。②图床链接过期：实测 QQ 图片链接只在前 7 分钟内有效（最近 16 张图重测全部 400），所以机器人晚一步回头看就看不到图、只能猜（表现为「识图不准确」）。本插件接管查看图片的工具：图片一到达就顺手存到本地（之后随时能看），并在查错时直接告诉它最近一条带图的消息是哪个 id。",
+  "author": "本地自建",
+  "enabledByDefault": true,
+  "permissions": [],
+  "capabilities": [
+    "tool.guard"
+  ],
+  "requires": [],
+  "settings": {
+    "adaptiveGifFrames": true
+  },
+  "configSchema": {
+    "adaptiveGifFrames": {
+      "type": "boolean",
+      "label": "GIF 按长度自适应帧数",
+      "description": "默认开启。开启后，GIF 补抽帧会先探测时长，按约 1 帧/秒计算（夹在 6~12 帧之间），帧间隔更密，眨眼这类短动作才不会被漏掉（实测 1.52 秒的 GIF：关掉是 4 帧、间隔 0.45 秒；开启是 6 帧、间隔 0.27 秒）。\n关闭则固定抽 4 帧：短表情 GIF（只有几帧循环、画面几乎不变）能省一点 token，但有明显动作的动图可能漏掉过程。"
+    }
+  },
+  "prompt": {
+    "sections": [
+      {
+        "id": "image-ref-hint-note",
+        "title": "看图",
+        "priority": 45,
+        "content": "【看图工具的名字】查看消息里的图片请用 image-ref-hint__read_image（功能与原来的 get_message_images 完全一样，只是会优先读本地缓存、查错时额外告诉你最近一条带图的消息是哪个 id）；本插件的工具清单里没有 get_message_images 这个名字了，别再叫它。\n【指代「这个图」时】群友说「这个图」「你看得懂吗」但没附图时，先去【已读信息】里找最近一条带 #id 的 [图片]，用那个 id 调 image-ref-hint__read_image；被 @ 的那条消息本身通常不带图。不确定是哪条就用 image-ref-hint__list_viewable_images 查（它会标出哪几张现在还能看到）。\n【图片链接会过期，但这不影响你】QQ 的图片链接只在前几分钟有效，但图片在收到的当下已经被自动存到本地了，所以你什么时候看都看得到 —— 不要因为「这是几分钟前的图」就放弃或凭印象编。\n【查错了怎么办】如果工具回「这条消息里没有图片」，它会附上最近一条带图的 id —— 直接用它再查一次，不要自己猜 id、也不要编造图片内容。"
+      }
+    ]
+  }
+}

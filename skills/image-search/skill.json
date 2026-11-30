@@ -1,0 +1,133 @@
+{
+  "id": "image-search",
+  "name": "以图搜图",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "category": "media",
+  "description": "有人发一张图、又 @ 机器人问「这图是哪来的 / 帮我搜搜这张图」时，机器人会拿这张图去**反向搜图**：默认先用**真浏览器驱动百度识图**（本机 Edge/Chrome 无头模式，把图片文件交给它的上传框 —— 这样百度不用去抓任何外部链接），能拿到**识别结论（图中可能是…）+ 相关商品（价格/平台）+ 图片来源网页 + 相似图片**（图在百度自己的 CDN 上，国内发得出去）；百度那条失败就退 Yandex（走代理，给「这图出现在哪些网页」）。对方说「来 5 张」这类数字会按数量发；**3 张及以上**先用一张【合并转发】卡片发出来（不刷屏），2 张以内直接发。⚠️ 只在有人明确要「以图找图」时才会搜 —— 只是发图聊天时不会打扰。",
+  "author": "本机定制",
+  "entry": "index.js",
+  "enabledByDefault": true,
+  "permissions": [
+    "web_fetch"
+  ],
+  "capabilities": [],
+  "requires": [],
+  "settings": {
+    "engines": "baidu-browser,yandex,baidu,google",
+    "provider": "auto",
+    "maxImages": 6,
+    "forwardThreshold": 3,
+    "imagesPerNode": 1,
+    "imageHost": "uguu",
+    "browserPath": "",
+    "browserWaitMs": 30000,
+    "maxSizeMB": 10,
+    "timeoutMs": 30000,
+    "proxyTimeoutMs": 40000,
+    "scanMessages": 30,
+    "allowGroup": true
+  },
+  "configSchema": {
+    "engines": {
+      "type": "string",
+      "label": "识图源与顺序",
+      "description": "逗号分隔，按顺序逐家试，谁先给出可用结果就用谁。可选：baidu-browser（百度识图·真浏览器，给出识别结论+相关商品+图片来源+相似图片，实测最好用，每次多十几秒）、yandex（Yandex 识图，给「这张图出现在哪些网页」，走代理，快但结果里常混着已失效的 Pinterest 链接）、baidu（百度 HTTP 接口，实测一律被拒，只当兜底链接）、google（Google Lens，结果页要 JS，只能给链接）、bing（不认图，只当兜底链接）。默认 baidu-browser,yandex,baidu,google。"
+    },
+    "browserPath": {
+      "type": "string",
+      "label": "浏览器路径（选填）",
+      "description": "百度那条要用无头 Edge/Chrome。留空 = 自动找（Windows 上一般能找到 Edge）；找不到或想指定别的浏览器时，把 exe 完整路径填这里，例如 C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe。"
+    },
+    "browserWaitMs": {
+      "type": "number",
+      "label": "百度识图等结果的上限（毫秒）",
+      "description": "把图片交给百度后，最多等多久出现结果页。默认 30000（实测通常 3~10 秒就出）。机器慢可以调大，最大 90000。",
+      "min": 8000,
+      "max": 90000,
+      "step": 1000
+    },
+    "provider": {
+      "type": "enum",
+      "values": ["auto", "baidu", "bing"],
+      "label": "旧版引擎选择（已被上面覆盖）",
+      "description": "留着兼容旧配置：只有在「识图源与顺序」留空时才生效。"
+    },
+    "maxImages": {
+      "type": "number",
+      "label": "最多带回几张相似图",
+      "description": "从结果页里解析出的相似图片直链上限，默认 6。对方在指令里说了数字（如「来 5 张」）就按他说的来（不超过这个上限）。",
+      "min": 1,
+      "max": 12,
+      "step": 1
+    },
+    "imageHost": {
+      "type": "string",
+      "label": "图床转存（让链接不失效）",
+      "description": "uguu（默认）= 把收到的图先转存到免费图床（uguu.se），再用那个地址去识图、也用在交给用户的链接里。为什么需要：QQ 图片直链只活几分钟，而「点开自己搜」的链接里嵌的就是图片地址 —— 用 QQ 直链的话对方过一会儿再点就废了（实测）。off = 不转存，直接用 QQ 直链（链接几分钟后失效）。⚠️ 转存会把这张图上传到第三方图床（识图本身也会把图交给搜索引擎，但如果你不希望图片落到公开图床，就填 off）。"
+    },
+    "forwardThreshold": {
+      "type": "number",
+      "label": "几张以上走合并转发",
+      "description": "相似图达到这个张数时，机器人会先把图逐张传到「机器人自己的私聊」，再用一张【合并转发】卡片发到当前会话（不会刷屏）。默认 3 —— 也就是「2 张以内直接发，3 张及以上合并转发」。",
+      "min": 2,
+      "max": 12,
+      "step": 1
+    },
+    "imagesPerNode": {
+      "type": "number",
+      "label": "合并转发里每个节点放几张图",
+      "description": "合并转发卡片的节点数。默认 1 张/节点（看着像一条条图，最直观）；设成 2~4 可以少几个节点。",
+      "min": 1,
+      "max": 4,
+      "step": 1
+    },
+    "maxSizeMB": {
+      "type": "number",
+      "label": "单张图体积上限（MB）",
+      "description": "比这更大的图直接不搜（识图接口也吃不消）。默认 10。",
+      "min": 1,
+      "max": 50,
+      "step": 1
+    },
+    "timeoutMs": {
+      "type": "number",
+      "label": "单次请求超时（毫秒）",
+      "description": "直连请求（下载 QQ 图片、百度接口）的超时，默认 30000。",
+      "min": 5000,
+      "max": 90000,
+      "step": 1000
+    },
+    "proxyTimeoutMs": {
+      "type": "number",
+      "label": "走代理时的超时（毫秒）",
+      "description": "Yandex / Google 走代理时的单次超时，默认 40000。Yandex 的结果页有 200KB~650KB、有时候要十几秒才出，网络慢就往大改（最大 120000）。",
+      "min": 5000,
+      "max": 120000,
+      "step": 1000
+    },
+    "scanMessages": {
+      "type": "number",
+      "label": "往前找图找多少条",
+      "description": "对方没说搜哪张图时，机器人会从最近的聊天记录里往前找最新一张图片，默认找最近 30 条。",
+      "min": 5,
+      "max": 200,
+      "step": 5
+    },
+    "allowGroup": {
+      "type": "boolean",
+      "label": "群聊里也允许搜图",
+      "description": "开启（默认）：群里有人 @ 机器人要求搜图也会搜。关闭：只在私聊里能用（群里会直接拒绝）。"
+    }
+  },
+  "prompt": {
+    "sections": [
+      {
+        "id": "image-search-note",
+        "title": "以图搜图",
+        "priority": 46,
+        "content": "有人发了一张图，并且明确想「以图找图」（「帮我搜搜这张图」「这图是哪来的」「有没有相似的图」「这图出处/原图是什么」）时，调用 image-search__find 工具。\n- 对方刚发的那张图：不要传 messageId，工具会用本会话最近一张图片。\n- 要搜的不是最新那张（比如他引用/回复了更早的一张图）：把那条消息在聊天记录里的 #数字 放进 messageId。\n- **对方说了要几张就填 count**：「来 5 张」「多找几张」→ count=5 或 6；没说就不填。\n- 工具按设置顺序逐家试识图源（默认 百度识图（浏览器）→ Yandex → …）。百度那条会给出**识别结论 + 相关商品（价格/平台）+ 图片来源网页 + 相似图片**；Yandex 那条给的是「这张图出现在哪些网页」。每次多花十几秒属正常，不要因此中途放弃或改口说失败。\n【如实转述】工具最后那段会写明这次用的是哪家、以及这些图是什么含义（「百度给的相似图片」还是「同一张图在其他站的原图」）—— 照它说的讲，不要自己加工成别的意思。识别出商品时，可以把价格和平台顺口带上（例：「看着像这本书，淘宝 134 / 京东 107」）。\n拿到材料后按工具最后那段提示做：\n① 图片够数（默认 3 张及以上）时工具会**自己**先传到机器人私聊、再用【合并转发】卡片发到当前会话，来源页写在卡片最后一个节点里 —— 这时你只要回**一句很短的话**（例：「图发你了，这个链接里有它的出处」），**不要**再逐张调 send_image，**不要**长篇解释过程。\n② 图不多时：把工具给的那 1~2 张用 send_image 发出去（先 preview=true 看一眼），再用 send_message 把结果页链接 + 来源页发给对方。\n③ 工具标了「已跳过/发不出去」的地址**绝对不要**再试（那些图床在境内拉不动，实测每次白等一分钟超时）。\n④ 如果工具说「没有一个识图源给出可用的识别结果」，就把工具给的那几条链接挑 1~2 条发出去，如实说明「自动识图没成功，点开链接自己看一下」。\n⑤ 来源网页里看着相关的可以说一句「可能是这个页面」；但**你看不到图片内容**，不要编造画面、人物或结论。\n如果工具回来说「拿不到图的字节」，就如实告诉对方图片链接已过期、请他重新发一次图，不要瞎编搜索结果。\n注意：只是发图聊天、让你看看图、点评图片时**不要**调用这个工具。"
+      }
+    ]
+  }
+}

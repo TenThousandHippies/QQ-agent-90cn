@@ -1,0 +1,320 @@
+{
+  "name": "nintendo",
+  "label": "任天堂 / Nintendo",
+  "version": "1.0.0",
+  "builtAt": "2026-10-20",
+  "license": "条目为摘要式摘编，来源见各条 url；仅供对话参考，不整篇转载百科原文。",
+  "sources": [
+    { "id": "nintendo", "name": "任天堂官方（香港/日本）", "url": "https://www.nintendo.com/hk/" },
+    { "id": "moegirl", "name": "萌娘百科", "url": "https://zh.moegirl.org.cn/" },
+    { "id": "wikipedia", "name": "维基百科（参考）", "url": "https://zh.wikipedia.org/" }
+  ],
+  "entries": [
+    {
+      "id": "nintendo-co",
+      "title": "任天堂",
+      "aliases": ["Nintendo", "老任", "任地狱", "京都老铺"],
+      "tags": ["公司", "总览"],
+      "summary": "1889 年以花札起家的日本京都企业，1970 年代转入电子游戏，代表作有马力欧、塞尔达、宝可梦等。以「软件驱动硬件」著称，主机与自家 IP 强绑定。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/"
+    },
+    {
+      "id": "consoles",
+      "title": "任天堂主机年表",
+      "aliases": ["主机", "硬件", "红白机", "FC", "SFC"],
+      "tags": ["硬件", "年表"],
+      "summary": "FC(1983)→SFC(1990)→N64(1996)→NGC(2001)→Wii(2006)→Wii U(2012)→Switch(2017)→Switch 2(2025)；掌机 GB(1989)→GBA(2001)→DS(2004)→3DS(2011)。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/hardware/"
+    },
+    {
+      "id": "switch",
+      "title": "Nintendo Switch",
+      "aliases": ["Switch", "NS", "混合机"],
+      "tags": ["硬件"],
+      "summary": "2017 年 3 月 3 日发售的混合型主机，可掌机也可接电视。生命周期内推出续航版、Lite、OLED 版，全球销量超过 1.4 亿台。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/hardware/switch/"
+    },
+    {
+      "id": "switch-2",
+      "title": "Nintendo Switch 2",
+      "aliases": ["Switch2", "NS2", "Switch 二代"],
+      "tags": ["硬件", "新机"],
+      "summary": "2025 年 6 月 5 日全球发售的 Switch 后继机，屏幕更大、支持 4K 输出与向下兼容 Switch 游戏，首发阵容含《马力欧卡丁车世界》。发售四天全球销量突破 350 万台。",
+      "source": "任天堂官方新闻稿",
+      "url": "https://www.nintendo.co.jp/corporate/release/en/2025/250402.html"
+    },
+    {
+      "id": "mario-series",
+      "title": "超级马力欧系列",
+      "aliases": ["马力欧", "马里奥", "Mario", "蘑菇"],
+      "tags": ["IP", "平台动作"],
+      "summary": "任天堂招牌 IP，1985 年《超级马力欧兄弟》确立横版跳跃范式。分支极多：赛车、网球、派对、纸片、3D 箱庭等。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/character/mario/"
+    },
+    {
+      "id": "zelda-series",
+      "title": "塞尔达传说系列",
+      "aliases": ["塞尔达", "Zelda", "林克", "绿帽"],
+      "tags": ["IP", "动作冒险"],
+      "summary": "1986 年首作问世，以解谜、探索与「获得道具解锁新区域」的结构闻名。2017 年《旷野之息》转向开放世界，重新定义系列。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/character/zelda/"
+    },
+    {
+      "id": "pokemon-series",
+      "title": "宝可梦系列",
+      "aliases": ["宝可梦", "口袋妖怪", "宠物小精灵", "Pokemon"],
+      "tags": ["IP", "RPG"],
+      "summary": "1996 年《红/绿》起步，收集、培育、对战三件套。游戏由 Game Freak 开发、任天堂发行，另有动画与卡牌等庞大衍生。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/character/pokemon/"
+    },
+    {
+      "id": "animal-crossing",
+      "title": "动物森友会系列",
+      "aliases": ["动森", "动物之森", "Animal Crossing"],
+      "tags": ["IP", "生活模拟"],
+      "summary": "2001 年始于 N64 的生活模拟，玩家在村庄/岛上钓鱼、抓虫、布置房间，按现实时间推进。2020 年《集合啦！动物森友会》成为现象级作品。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/character/animal-crossing/"
+    },
+    {
+      "id": "kirby-series",
+      "title": "星之卡比系列",
+      "aliases": ["卡比", "Kirby", "粉色团子"],
+      "tags": ["IP", "动作"],
+      "summary": "1992 年诞生，主角可吸入敌人复制能力。难度亲民但隐藏内容硬核，近年《探索发现》转向 3D。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/character/kirby/"
+    },
+    {
+      "id": "metroid-series",
+      "title": "密特罗德系列",
+      "aliases": ["银河战士", "Metroid", "萨姆斯"],
+      "tags": ["IP", "动作探索"],
+      "summary": "1986 年首作，以孤立探索、能力解锁与「银河城」类型源头著称。主角萨姆斯是最早的女性主角之一。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/character/metroid/"
+    },
+    {
+      "id": "fire-emblem",
+      "title": "火焰纹章系列",
+      "aliases": ["火纹", "FE", "Fire Emblem", "圣火降魔录"],
+      "tags": ["IP", "战棋"],
+      "summary": "1990 年首作，回合制战棋 + 角色永久死亡（经典模式）+ 支援对话。曾因「欧美无市场」差点止步，靠大乱斗客串翻身。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/character/fire-emblem/"
+    },
+    {
+      "id": "xenoblade",
+      "title": "异度神剑系列",
+      "aliases": ["异度之刃", "Xenoblade", "XB"],
+      "tags": ["IP", "JRPG"],
+      "summary": "Monolith Soft 开发的开放世界 JRPG，2010 年首作。以巨大生物背上的世界、复杂战斗系统与长线剧情著称。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/character/xenoblade/"
+    },
+    {
+      "id": "pikmin",
+      "title": "皮克敏系列",
+      "aliases": ["皮克敏", "Pikmin", "拔萝卜"],
+      "tags": ["IP", "策略"],
+      "summary": "2001 年首作，指挥成群植物小人搬运、战斗、筑巢，带时间管理要素。宫本茂代表作之一。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/character/pikmin/"
+    },
+    {
+      "id": "smash",
+      "title": "任天堂明星大乱斗",
+      "aliases": ["大乱斗", "Smash", "SSBU"],
+      "tags": ["IP", "格斗"],
+      "summary": "1999 年首作的跨界格斗游戏，集结任天堂及第三方角色。最新作《特别版》（2018）角色数与内容量为系列之最。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/character/smash-bros/"
+    },
+    {
+      "id": "mario-kart",
+      "title": "马力欧卡丁车系列",
+      "aliases": ["马车", "Mario Kart", "MK8DX"],
+      "tags": ["IP", "竞速"],
+      "summary": "1992 年首作的卡丁车竞速，道具互坑是核心乐趣。《马力欧卡丁车 8 豪华版》是 Switch 销量最高的游戏。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/character/mario-kart/"
+    },
+    {
+      "id": "donkey-kong",
+      "title": "咚奇刚系列",
+      "aliases": ["大金刚", "Donkey Kong", "DK"],
+      "tags": ["IP", "动作"],
+      "summary": "1981 年街机《咚奇刚》是马力欧的出道作，也是平台跳跃的源头之一。后续有《超级咚奇刚》与 2025 年 Switch 2 新作《咚奇刚 蕉力全开》。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/character/donkey-kong/"
+    },
+    {
+      "id": "luigis-mansion",
+      "title": "路易吉鬼屋系列",
+      "aliases": ["路易吉", "Luigi's Mansion", "鬼屋"],
+      "tags": ["IP", "冒险"],
+      "summary": "2001 年首作，路易吉用吸尘器抓鬼。轻松恐怖 + 解谜探索，是马力欧宇宙的万圣节担当。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/character/luigis-mansion/"
+    },
+    {
+      "id": "botw",
+      "title": "塞尔达传说 旷野之息",
+      "aliases": ["旷野之息", "BotW", "荒野之息"],
+      "tags": ["作品", "Switch", "Wii U"],
+      "summary": "2017 年 3 月 3 日与 Switch 同步发售。开放世界 + 物理化学引擎 + 无固定路线解谜，被视为系列转型之作，获当年多项年度游戏。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/switch/aaaa/"
+    },
+    {
+      "id": "totk",
+      "title": "塞尔达传说 王国之泪",
+      "aliases": ["王国之泪", "TotK"],
+      "tags": ["作品", "Switch"],
+      "summary": "2023 年 5 月 12 日发售，旷野之息的直接续作。新增「究极手」拼装、时间倒流与空岛/地底三层世界。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/switch/awn7a/"
+    },
+    {
+      "id": "mario-odyssey",
+      "title": "超级马力欧 奥德赛",
+      "aliases": ["奥德赛", "Odyssey"],
+      "tags": ["作品", "Switch"],
+      "summary": "2017 年 10 月 27 日发售的 3D 箱庭马力欧，帽子伙伴「凯皮」可附身敌人与物件，环球关卡设计密度极高。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/switch/aaaca/"
+    },
+    {
+      "id": "mario-wonder",
+      "title": "超级马力欧兄弟 惊奇",
+      "aliases": ["马力欧惊奇", "Wonder"],
+      "tags": ["作品", "Switch"],
+      "summary": "2023 年 10 月 20 日发售的 2D 横版新作，靠「惊奇花」让关卡规则突变，支持四人同屏。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/switch/aqmwa/"
+    },
+    {
+      "id": "pokemon-sv",
+      "title": "宝可梦 朱／紫",
+      "aliases": ["朱紫", "SV", "第九世代"],
+      "tags": ["作品", "Switch"],
+      "summary": "2022 年 11 月 18 日发售的第九世代，系列首个真正开放世界，三条主线可自由顺序推进。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/switch/axyla/"
+    },
+    {
+      "id": "acnh",
+      "title": "集合啦！动物森友会",
+      "aliases": ["动森", "ACNH", "集合森"],
+      "tags": ["作品", "Switch"],
+      "summary": "2020 年 3 月 20 日发售，无人岛建设 + 现实时间同步，疫情期间成为社交现象，销量超 4700 万套。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/switch/acbaa/"
+    },
+    {
+      "id": "kirby-forgotten",
+      "title": "星之卡比 探索发现",
+      "aliases": ["探索发现", "Forgotten Land"],
+      "tags": ["作品", "Switch"],
+      "summary": "2022 年 3 月 25 日发售，系列首次 3D 化，加入「塞满嘴」变身模式。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/switch/arzga/"
+    },
+    {
+      "id": "metroid-dread",
+      "title": "密特罗德 生存恐惧",
+      "aliases": ["生存恐惧", "Dread"],
+      "tags": ["作品", "Switch"],
+      "summary": "2021 年 10 月 8 日发售，2D 银河城正统续作，被追踪型敌人 E.M.M.I. 追猎的压迫感是卖点。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/switch/ay9ja/"
+    },
+    {
+      "id": "fe-engage",
+      "title": "火焰纹章 Engage",
+      "aliases": ["Engage", "结合"],
+      "tags": ["作品", "Switch"],
+      "summary": "2023 年 1 月 20 日发售，以「纹章士」召唤历代主角合体作战为核心系统，画风与剧情偏向周年纪念作。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/switch/ay9ka/"
+    },
+    {
+      "id": "xb3",
+      "title": "异度神剑 3",
+      "aliases": ["XB3", "异度3"],
+      "tags": ["作品", "Switch"],
+      "summary": "2022 年 7 月 29 日发售，两个国家以「生命」为燃料的战争背景下展开，六人主角团可自由切换职业。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/switch/az3ha/"
+    },
+    {
+      "id": "pikmin-4",
+      "title": "皮克敏 4",
+      "aliases": ["Pikmin 4", "皮克敏4"],
+      "tags": ["作品", "Switch"],
+      "summary": "2023 年 7 月 21 日发售，新增「同伴犬」欧奇与夜间探索，难度对新人更友好。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/switch/ampya/"
+    },
+    {
+      "id": "mk8dx",
+      "title": "马力欧卡丁车 8 豪华版",
+      "aliases": ["马车8", "MK8DX"],
+      "tags": ["作品", "Switch"],
+      "summary": "2017 年 4 月 28 日发售的 Wii U 版加强移植，含全部 DLC；后追加「新增赛道通行证」48 条赛道，Switch 销量第一。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/switch/aabpa/"
+    },
+    {
+      "id": "mk-world",
+      "title": "马力欧卡丁车世界",
+      "aliases": ["马车世界", "MK World"],
+      "tags": ["作品", "Switch 2", "首发"],
+      "summary": "2025 年 6 月 5 日随 Switch 2 首发，赛道之间以开放道路连通，支持 24 人同场。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/switch2/"
+    },
+    {
+      "id": "nso",
+      "title": "Nintendo Switch Online",
+      "aliases": ["NSO", "会员", "在线服务"],
+      "tags": ["服务"],
+      "summary": "2018 年 9 月上线的付费会员，含联机对战、云存档、FC/SFC/N64 等经典游戏库；另有「扩充包」提供 GBA、MD 与 DLC。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/nintendo-switch-online/"
+    },
+    {
+      "id": "amiibo",
+      "title": "amiibo",
+      "aliases": ["阿米宝", "手办", "NFC 手办"],
+      "tags": ["周边"],
+      "summary": "2014 年 11 月推出的 NFC 手办/卡牌，可在支持的游戏里解锁角色、道具或存档数据，也可当收藏品。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/amiibo/"
+    },
+    {
+      "id": "direct",
+      "title": "Nintendo Direct",
+      "aliases": ["直面会", "ND", "发布会"],
+      "tags": ["活动"],
+      "summary": "任天堂不定期放出的线上发布会，通常 30~50 分钟连播新作情报。第三方或特定作品会有专场（如 Indie World、Pokemon Presents）。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/topics/"
+    },
+    {
+      "id": "eshop",
+      "title": "Nintendo eShop",
+      "aliases": ["eShop", "数字商店", "下载版"],
+      "tags": ["服务"],
+      "summary": "任天堂的数字商店，售卖下载版游戏、DLC 与会员。Switch 时代的 eShop 按地区分服，各区定价与折扣不同。",
+      "source": "任天堂官方",
+      "url": "https://www.nintendo.com/hk/store/"
+    }
+  ]
+}

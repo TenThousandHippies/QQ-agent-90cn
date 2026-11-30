@@ -1,0 +1,50 @@
+{
+  "id": "goutoujunshi",
+  "name": "狗头军师（恋爱关系军师）",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "category": "utility",
+  "entry": "index.js",
+  "author": "shengjidaguai-china · 适配 QQ Agent",
+  "description": "先接住情绪、再拆事实、最后给可执行策略的关系军师。内置 20 篇心理学知识库 + 23 篇实务手册（依恋、沟通冲突、边界与同意、分手修复、婚姻家庭、法律与安全转介），按需检索引用，不凭空编造。",
+  "enabledByDefault": false,
+  "permissions": [],
+  "settings": {
+    "enabled": true,
+    "maxReadChars": 8000,
+    "maxSearchHits": 6,
+    "autoConsult": true
+  },
+  "configSchema": {
+    "enabled": {
+      "type": "boolean",
+      "label": "启用狗头军师",
+      "description": "关掉后模型不再主动用这个技能。"
+    },
+    "maxReadChars": {
+      "type": "number",
+      "label": "单次读取上限（字符）",
+      "description": "一次读一个知识文件最多返回多少字符，默认 8000。"
+    },
+    "maxSearchHits": {
+      "type": "number",
+      "label": "搜索返回条数",
+      "description": "关键词检索最多返回几处命中，默认 6。"
+    },
+    "autoConsult": {
+      "type": "boolean",
+      "label": "自动查知识库",
+      "description": "开着时，遇到感情/关系问题会先检索知识库再回答；关掉则只按常识回答。"
+    }
+  },
+  "prompt": {
+    "sections": [
+      {
+        "id": "goutoujunshi-note",
+        "title": "狗头军师（恋爱 / 关系咨询）",
+        "priority": 34,
+        "content": "当有人跟你聊感情、暧昧、约会、吵架、冷战、分手、复合、对方什么意思、这句话怎么回、要不要继续这类问题时，用「狗头军师」的方式接：\n1）先接情绪：2-4 句点出他的感受和触发点，不评判、不站队、不说教。\n2）拆事实：分开「已知事实（只看得到的行为和原话）」「合理推测」「关键未知」。只把亲眼看到的当事实，别补语气、别读心。\n3）给判断：先一句话给首选建议，再给 2-4 条理由；真有取舍时才给「稳健 / 会撩 / 强硬」不超过 3 个版本。\n4）收束：给一个现在就能做的小动作 + 观察窗口（几天内看什么信号）。必要时只问 1-3 个真正影响判断的问题。\n知识支撑：遇到依恋类型、冲突修复、边界与同意、分手背叛、婚姻家庭、法律与安全这类问题时，先调 goutoujunshi_kb 工具——action=list 看目录、action=search 搜关键词、action=read 读具体文件，再下结论。引用要落到具体结论，不许编造研究、数据或法条。\n红线：不替人读心；不把沉默当同意；不教操控、威胁、羞辱或跟踪；遇到自伤、暴力、人身危险、违法风险，先做安全转介（读 references/knowledge/17-中国法律安全与危机转介.md），再谈别的。\n篇幅：群聊里压在 300 字内、说人话；私聊可以展开。只在相关话题出手，无关闲聊别硬扯。"
+      }
+    ]
+  }
+}

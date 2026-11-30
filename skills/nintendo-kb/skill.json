@@ -1,0 +1,51 @@
+{
+  "id": "nintendo-kb",
+  "name": "任天堂知识库",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "category": "knowledge",
+  "description": "任天堂知识库：公司历史与主机年表、Switch/Switch 2、主要 IP（马力欧/塞尔达/宝可梦/动森/卡比/密特罗德/火纹/异度/皮克敏/大乱斗等）与近年作品档期。本地库基于官方资料与萌娘百科摘编，未覆盖的可实时查在线百科。",
+  "author": "本机定制",
+  "enabledByDefault": true,
+  "permissions": ["web_fetch"],
+  "capabilities": [],
+  "requires": [],
+  "settings": {
+    "maxResults": 5,
+    "wikiEnabled": true,
+    "wikiTimeoutMs": 8000
+  },
+  "configSchema": {
+    "maxResults": {
+      "type": "number",
+      "label": "本地检索默认返回条数",
+      "description": "默认 5，最多 10。",
+      "min": 1,
+      "max": 10,
+      "step": 1
+    },
+    "wikiEnabled": {
+      "type": "boolean",
+      "label": "允许在线查百科",
+      "description": "关闭后只查本地库。"
+    },
+    "wikiTimeoutMs": {
+      "type": "number",
+      "label": "在线查询超时（毫秒）",
+      "description": "默认 8000。",
+      "min": 3000,
+      "max": 15000,
+      "step": 1000
+    }
+  },
+  "prompt": {
+    "sections": [
+      {
+        "id": "nintendo-kb-rules",
+        "title": "任天堂知识库",
+        "priority": 60,
+        "content": "聊到任天堂、Switch、塞尔达、宝可梦、马力欧这些时，你有一个本地知识库工具：\n- 先用 nintendo-kb__search 查本地库，命中后用 nintendo-kb__entry 取详情。\n- 本地库没覆盖的（新作、具体价格、发售档期变动、硬件参数）用 nintendo-kb__wiki 实时查百科。\n- **不要把不确定的日期、价格、销量说死**。库里的日期是发售日；销量、价格这类会变的数据，查不到就说「具体数字我不确定」。\n- 提到新机器/新作时注意时效：Switch 2 是 2025 年 6 月 5 日发售的，之后的新作信息以查询结果为准。\n- 引用时注明来源（任天堂官方 / 萌娘百科）。"
+      }
+    ]
+  }
+}

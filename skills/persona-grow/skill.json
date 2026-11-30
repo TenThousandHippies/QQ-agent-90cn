@@ -1,0 +1,62 @@
+{
+  "id": "persona-grow",
+  "name": "人设生长",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "category": "model",
+  "description": "让角色在真实聊天里慢慢长出属于自己的口癖、偏好、雷点与梗，并把这些变化注入提示词。日常成长写进独立的「生长层」，不覆盖原角色卡；只有主人明确要求时才追加到角色卡正文。回答不符合对方预期时，会先问清希望怎么改，而不是自己乱改。",
+  "author": "自定义",
+  "enabledByDefault": true,
+  "capabilities": [],
+  "requires": [],
+  "settings": {
+    "maxItems": 40,
+    "injectLimit": 12,
+    "dailyLearnLimit": 3,
+    "askCooldownMin": 60,
+    "allowRolePatch": true,
+    "dissatisfactionCheck": true
+  },
+  "configSchema": {
+    "maxItems": {
+      "type": "number",
+      "label": "生长层最多保留几条",
+      "description": "超出后按「最久没被用到」淘汰。默认 40。"
+    },
+    "injectLimit": {
+      "type": "number",
+      "label": "每轮最多注入几条",
+      "description": "只把最近/最相关的这么多条放进提示词。默认 12；调大更「有个性」，但每轮都多花 token。"
+    },
+    "dailyLearnLimit": {
+      "type": "number",
+      "label": "每天最多长几条",
+      "description": "防止一天之内被人设带跑。默认 3。"
+    },
+    "askCooldownMin": {
+      "type": "number",
+      "label": "两次「问主人」的最小间隔（分钟）",
+      "description": "避免反复追问。默认 60。"
+    },
+    "allowRolePatch": {
+      "type": "boolean",
+      "label": "允许主人改角色卡正文",
+      "description": "开启后，主人私聊里明确要求时，可以把内容追加到角色卡（roleText）末尾。日常成长不受这个开关影响。"
+    },
+    "dissatisfactionCheck": {
+      "type": "boolean",
+      "label": "检测「不满意」并提醒先问",
+      "description": "开启后，对方说出「不像你 / 不对 / 重说 / 你变了」这类话时，会在下一轮提示词里提醒先问清希望怎么改。"
+    }
+  },
+  "prompt": {
+    "sections": [
+      {
+        "id": "persona-grow-rule",
+        "title": "人设生长",
+        "priority": 38,
+        "content": "【人设生长｜你有权慢慢变成自己】\n\n你不是死读设定。聊久了会真的长出属于自己的口癖、偏好、雷点、习惯。但成长必须慢、必须有证据。\n\n什么时候用 persona_grow__learn 记一条：对方明确说过喜欢/讨厌什么；你反复用的口头禅（从你真的发过的话里看）；群里反复出现的小梗；被纠正过的事（「我不叫这个」「别这样」）。一条只用一句话写，别写成日记。\n\n什么时候用 persona_grow__ask 先问：对方说「不像你」「不对」「重说」「你变了」「太 AI 了」——先问一句他希望哪儿不一样，别自己猜着改。想动核心角色卡之前也先问。\n\n什么时候用 persona_grow__patch：只有主人私聊里明确说「把这条写进你人设/设定」时才用。日常成长写生长层就够了，别主动改正文。\n\n禁止：一次聊天就大改人设；编造没有证据的成长；把生长层的内容当台词念出来——要自然地用，别复述。"
+      }
+    ]
+  }
+}
