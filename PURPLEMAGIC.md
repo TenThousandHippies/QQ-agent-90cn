@@ -35,6 +35,20 @@ npm run server
 不要在没有桌面的 Linux 服务器使用 Electron 的 `npm start`。`qq-agent-runtime/`
 提供了 Chromium + Xvfb 的 Docker 运行环境。
 
+### Docker
+
+```sh
+docker build -f qq-agent-runtime/Dockerfile -t qq-agent-90cn:local .
+docker run -d --name qq-agent --restart unless-stopped \
+  -p 127.0.0.1:3210:3210 \
+  -v /srv/dnf/qq-agent/data:/app/data \
+  qq-agent-90cn:local
+```
+
+镜像内已设置 `QQ_AGENT_HOST=0.0.0.0`。如果确实要让局域网/公网访问
+3210，把端口映射改成 `-p 3210:3210`，但必须先加反向代理认证或
+防火墙白名单；不要裸奔控制台。
+
 ## 上传前
 
 确认 `persona*.md`、`skills/` 和 `plugins/` 内容适合公开；`data/`、`node_modules/`
